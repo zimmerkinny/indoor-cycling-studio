@@ -1,0 +1,7 @@
+# Test kontenera lokalnie:  docker compose up --build
+# potem:  http://127.0.0.1:8080/admin
+services:
+  app:
+    build: .
+    ports:
+      - "8080:8000"

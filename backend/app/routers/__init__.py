@@ -1,0 +1,1 @@
+from . import media, trainings  # noqa: F401

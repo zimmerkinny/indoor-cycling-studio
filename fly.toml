@@ -1,0 +1,35 @@
+# Konfiguracja Fly.io — przed deployem zmień `app` na swój globalnie unikalny nazwa.
+app = "indoor-cycling-studio"
+primary_region = "fra"  # Frankfurt — najbliższy region PL
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  PORT = "8000"
+
+[http_service]
+  internal_port = 8000
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+  processes = ["app"]
+
+  [[http_service.checks]]
+    grace_period = "15s"
+    interval = "30s"
+    method = "GET"
+    timeout = "5s"
+    path = "/api/health"
+
+[[vm]]
+  memory = "256mb"
+  cpu_kind = "shared"
+  cpus = 1
+
+# opcjonalnie: trwały katalog danych (zapisy treningów i uploady przetrwają restarty).
+# Włącz po wykonaniu:  fly volumes create indoor_data --size 1 --region fra
+# [[mounts]]
+#   source = "indoor_data"
+#   destination = "/app/data"

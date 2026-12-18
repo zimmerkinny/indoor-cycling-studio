@@ -1,0 +1,10 @@
+# Render (render.com) — deploy przez Blueprint (New > Blueprint) lub ręczny Web Service.
+services:
+  - type: web
+    name: indoor-cycling-studio
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    autoDeploy: true

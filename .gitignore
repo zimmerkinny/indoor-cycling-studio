@@ -1,0 +1,20 @@
+# Python
+backend/.venv/
+__pycache__/
+*.pyc
+
+# Application data: SQLite + prywatne uploady NIE trafiają do gita,
+# ale pliki demo są wymagane w obrazie Docker (Render builduje z repo):
+backend/data/*
+!backend/data/storage/
+backend/data/storage/*
+!backend/data/storage/demo_track.wav
+!backend/data/storage/demo_background.mp4
+
+# Node
+frontend/node_modules/
+frontend/dist/
+
+# OS
+.DS_Store
+Thumbs.db

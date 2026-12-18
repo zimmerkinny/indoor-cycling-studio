@@ -1,0 +1,15 @@
+# zależności i artefakty buildu (odtwarzane w obrazie)
+**/node_modules
+**/.venv
+**/__pycache__
+**/*.pyc
+frontend/dist
+.git
+.DS_Store
+
+# dane aplikacji: NIE wkładamy bazy ani prywatnych mediów do obrazu,
+# tylko dwa pliki demo wymagane przez seed:
+backend/data/*.db
+backend/data/storage/*
+!backend/data/storage/demo_track.wav
+!backend/data/storage/demo_background.mp4
